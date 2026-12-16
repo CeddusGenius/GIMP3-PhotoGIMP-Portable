@@ -25,7 +25,7 @@ Sous Windows, Fontconfig ignore les variables d'environnement. Ouvrez `App\etc\f
 ### 3. Compiler le lanceur `.exe`
 Ouvrez une invite de commandes (`cmd`) dans votre dossier racine et exécutez :
 ```batch
-C:\Windows\Microsoft.NET\Framework64\v4.\(0.30319\csc.\)exe /target:winexe /out:GIMP_Portable.exe /win32icon:photogimp.ico launcher.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:GIMP_Portable.exe /win32icon:photogimp.ico launcher.cs
 ```
 *(Retirez `/win32icon:photogimp.ico` si vous n'utilisez pas d'icône personnalisée).*
 
