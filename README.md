@@ -1,5 +1,5 @@
 # GIMP3-PhotoGIMP-Portable
-<img src="[https://github.com](https://github.com/Diolinux/PhotoGIMP/blob/master/.local/share/icons/hicolor/256x256/256x256.png)" width="96" alt="PhotoGIMP Logo">
+<img src="https://github.com/Diolinux/PhotoGIMP/blob/master/.local/share/icons/hicolor/256x256/256x256.png" width="96" alt="PhotoGIMP Logo">
 
 Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec support du patch PhotoGIMP.
 
