@@ -29,7 +29,10 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:GIMP
 ```
 *(Retirez `/win32icon:photogimp.ico` si vous n'utilisez pas d'icône personnalisée).*
 
-Vous pouvez ensuite supprimer `launcher.cs`.
+Ou
+Double-cliquez simplement sur **`build.bat`** pour compiler (il intègre automatiquement `photogimp.ico` s'il est présent dans le dossier).
+
+Vous pouvez ensuite supprimer `launcher.cs` et `build.bat`.
 
 ### 4. Appliquer le patch PhotoGIMP
 1. Lancez `GIMP_Portable.exe` une première fois pour générer `Data\Roaming\GIMP\3.2\`, puis fermez GIMP.
