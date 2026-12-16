@@ -13,7 +13,7 @@ Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec s
 Créez un dossier racine (ex. `GIMP_Portable\`) et placez-y :
 * `App\` : Le contenu de votre installation officielle de [GIMP 3+](https://www.gimp.org/downloads/) (`bin\`, `etc\`, `lib\`, `share\`).
 * `launcher.cs` : Le code source du lanceur.
-* `photogimp.ico` *(optionnel)* : L'icône à intégrer à l'exécutable.
+* `photogimp.ico` : L'[icône à intégrer](https://github.com/Diolinux/PhotoGIMP/releases/latest/download/photogimp.ico) à l'exécutable.
 
 ### 2. Isoler le cache Fontconfig
 Sous Windows, Fontconfig ignore les variables d'environnement. Ouvrez `App\etc\fonts\fonts.conf` et remplacez la balise `<cachedir>` par :
@@ -31,7 +31,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.\(0.30319\csc.\)exe /target:winexe /out:
 
 Vous pouvez ensuite supprimer `launcher.cs`.
 
-### 4. Appliquer le patch PhotoGIMP (Optionnel)
+### 4. Appliquer le patch PhotoGIMP
 1. Lancez `GIMP_Portable.exe` une première fois pour générer `Data\Roaming\GIMP\3.2\`, puis fermez GIMP.
 2. Téléchargez [PhotoGIMP](https://github.com/Diolinux/Photogimp).
 3. Copiez le contenu du dossier `3.0` de l'archive (**sauf le fichier `pluginrc`**) directement dans `Data\Roaming\GIMP\3.2\` en écrasant les fichiers existants.
