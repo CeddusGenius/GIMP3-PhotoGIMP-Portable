@@ -1,2 +1,37 @@
-# GIMP3-PhotoGIMP-Portable-
+# GIMP3-PhotoGIMP-Portable
+
 Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec support du patch PhotoGIMP.
+
+## Fonctionnalités
+* **100 % natif et silencieux :** Compilé en exécutable Windows via `csc.exe` (`/target:winexe`), sans dépendance à PortableApps, VBScript ou fenêtre noire CMD.
+* **Isolation complète :** Redirige `GIMP3_DIRECTORY`, `GIMP3_CACHEDIR`, `LOCALAPPDATA`, `XDG_*` et `TEMP` dans un dossier local `Data\`. Aucune trace laissée sur le PC hôte.
+* **Structure miroir :** Reproduit l'arborescence standard de Windows (`Data\Roaming\GIMP\3.2`, `Data\Local\GIMP\3.2`, `Data\Temp`).
+
+## Préparation
+
+### 1. Structure des dossiers
+Créez un dossier racine (ex. `GIMP_Portable\`) et placez-y :
+* `App\` : Le contenu de votre installation officielle de GIMP 3+ (`bin\`, `etc\`, `lib\`, `share\`).
+* `launcher.cs` : Le code source du lanceur.
+* `photogimp.ico` *(optionnel)* : L'icône à intégrer à l'exécutable.
+
+### 2. Isoler le cache Fontconfig
+Sous Windows, Fontconfig ignore les variables d'environnement. Ouvrez `App\etc\fonts\fonts.conf` et remplacez la balise `<cachedir>` par :
+```xml
+<cachedir>../Data/Local/GIMP/3.2/fontconfig/cache</cachedir>
+```
+*(Adaptez `3.2` selon votre branche mineure de GIMP 3).*
+
+### 3. Compiler le lanceur `.exe`
+Ouvrez une invite de commandes (`cmd`) dans votre dossier racine et exécutez :
+```batch
+C:\Windows\Microsoft.NET\Framework64\v4.\(0.30319\csc.\)exe /target:winexe /out:GIMP_Portable.exe /win32icon:photogimp.ico launcher.cs
+```
+*(Retirez `/win32icon:photogimp.ico` si vous n'utilisez pas d'icône personnalisée).*
+
+Vous pouvez ensuite supprimer `launcher.cs`.
+
+### 4. Appliquer le patch PhotoGIMP (Optionnel)
+1. Lancez `GIMP_Portable.exe` une première fois pour générer `Data\Roaming\GIMP\3.2\`, puis fermez GIMP.
+2. Téléchargez [PhotoGIMP](https://github.com).
+3. Copiez le contenu du dossier `3.0` de l'archive (**sauf le fichier `pluginrc`**) directement dans `Data\Roaming\GIMP\3.2\` en écrasant les fichiers existants.
