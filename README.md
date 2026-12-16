@@ -1,4 +1,5 @@
 # GIMP3-PhotoGIMP-Portable
+<img src="[https://github.com](https://github.com/Diolinux/PhotoGIMP/blob/master/.local/share/icons/hicolor/256x256/256x256.png)" width="96" alt="PhotoGIMP Logo">
 
 Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec support du patch PhotoGIMP.
 
@@ -13,6 +14,7 @@ Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec s
 Créez un dossier racine (ex. `GIMP_Portable\`) et placez-y :
 * `App\` : Le contenu de votre installation officielle de [GIMP 3+](https://www.gimp.org/downloads/) (`bin\`, `etc\`, `lib\`, `share\`).
 * `launcher.cs` : Le code source du lanceur.
+* `build.bat` *(optionnel)* : Le script permettant de compiler automatiquement le lanceur.
 * `photogimp.ico` : L'[icône à intégrer](https://github.com/Diolinux/PhotoGIMP/releases/latest/download/photogimp.ico) à l'exécutable.
 
 ### 2. Isoler le cache Fontconfig
@@ -29,12 +31,11 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:GIMP
 ```
 *(Retirez `/win32icon:photogimp.ico` si vous n'utilisez pas d'icône personnalisée).*
 
-Ou
-Double-cliquez simplement sur **`build.bat`** pour compiler (il intègre automatiquement `photogimp.ico` s'il est présent dans le dossier).
+Ou double-cliquez simplement sur **`build.bat`** pour compiler (il intègre automatiquement `photogimp.ico` s'il est présent dans le dossier).
 
 Vous pouvez ensuite supprimer `launcher.cs` et `build.bat`.
 
 ### 4. Appliquer le patch PhotoGIMP
 1. Lancez `GIMP_Portable.exe` une première fois pour générer `Data\Roaming\GIMP\3.2\`, puis fermez GIMP.
 2. Téléchargez [PhotoGIMP](https://github.com/Diolinux/Photogimp).
-3. Copiez le contenu du dossier `3.0` de l'archive (**sauf le fichier `pluginrc`**) directement dans `Data\Roaming\GIMP\3.2\` en écrasant les fichiers existants.
+3. Copiez le contenu du dossier `3.0` de l'archive directement dans `Data\Roaming\GIMP\3.2\` en écrasant les fichiers existants.
