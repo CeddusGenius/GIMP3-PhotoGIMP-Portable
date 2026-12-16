@@ -3,7 +3,7 @@
 Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec support du patch PhotoGIMP.
 
 ## Fonctionnalités
-* **100 % natif et silencieux :** Compilé en exécutable Windows via `csc.exe` (`/target:winexe`), sans dépendance à PortableApps, VBScript ou fenêtre noire CMD.
+* **Exécutable natif sans console :** Compilé en exécutable Windows via `csc.exe` (`/target:winexe`), sans aucune fenêtre CMD au démarrage.
 * **Isolation complète :** Redirige `GIMP3_DIRECTORY`, `GIMP3_CACHEDIR`, `LOCALAPPDATA`, `XDG_*` et `TEMP` dans un dossier local `Data\`. Aucune trace laissée sur le PC hôte.
 * **Structure miroir :** Reproduit l'arborescence standard de Windows (`Data\Roaming\GIMP\3.2`, `Data\Local\GIMP\3.2`, `Data\Temp`).
 
