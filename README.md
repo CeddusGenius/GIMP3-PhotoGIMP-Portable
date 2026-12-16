@@ -11,7 +11,7 @@ Lanceur C# natif et guide pour rendre GIMP 3+ 100 % portable sous Windows avec s
 
 ### 1. Structure des dossiers
 Créez un dossier racine (ex. `GIMP_Portable\`) et placez-y :
-* `App\` : Le contenu de votre installation officielle de GIMP 3+ (`bin\`, `etc\`, `lib\`, `share\`).
+* `App\` : Le contenu de votre installation officielle de [GIMP 3+](https://www.gimp.org/downloads/) (`bin\`, `etc\`, `lib\`, `share\`).
 * `launcher.cs` : Le code source du lanceur.
 * `photogimp.ico` *(optionnel)* : L'icône à intégrer à l'exécutable.
 
@@ -33,5 +33,5 @@ Vous pouvez ensuite supprimer `launcher.cs`.
 
 ### 4. Appliquer le patch PhotoGIMP (Optionnel)
 1. Lancez `GIMP_Portable.exe` une première fois pour générer `Data\Roaming\GIMP\3.2\`, puis fermez GIMP.
-2. Téléchargez [PhotoGIMP](https://github.com).
+2. Téléchargez [PhotoGIMP](https://github.com/Diolinux/Photogimp).
 3. Copiez le contenu du dossier `3.0` de l'archive (**sauf le fichier `pluginrc`**) directement dans `Data\Roaming\GIMP\3.2\` en écrasant les fichiers existants.
